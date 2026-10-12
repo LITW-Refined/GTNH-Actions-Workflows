@@ -70,10 +70,6 @@ on:
 env:
   ARTIFACT_RETENTION_DAYS: ${{ github.event.repository.private && 5 || 30 }}
   HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
-  RFG_CACHE_KEY: rfg-v1-
-  RFG_CACHE_PATHS: |
-    build/rfg/srg_merged_minecraft.jar
-    build/rfg/*_patched_minecraft-sources.jar*
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
